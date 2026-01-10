@@ -10,6 +10,7 @@ public class ClientExo {
 
     public static void main(String[] args) {
         try {
+
             Registry registry = LocateRegistry.getRegistry("localhost", 1099);
             UserManager stub = (UserManager) registry.lookup("UserManager");
 
@@ -32,11 +33,7 @@ public class ClientExo {
                         String u = sc.nextLine();
                         System.out.print("Email : ");
                         String e = sc.nextLine();
-                        System.out.println(
-                                stub.addUser(u, e)
-                                        ? "Compte créé"
-                                        : "Utilisateur existe déjà"
-                        );
+                        System.out.println(stub.addUser(u, e) ? "Compte créé" : "Utilisateur existe déjà");
                         break;
 
                     case 2:
@@ -57,8 +54,7 @@ public class ClientExo {
                         System.out.println(
                                 stub.removeUser(u)
                                         ? "Compte supprimé"
-                                        : "Utilisateur introuvable"
-                        );
+                                        : "Utilisateur introuvable");
                         break;
                 }
 

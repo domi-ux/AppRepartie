@@ -47,16 +47,16 @@ public class UserManagerImpl extends UnicastRemoteObject implements UserManager 
 
     public static void main(String[] args) {
         try {
-            // Créer l'objet distant
             UserManager userManager = new UserManagerImpl();
 
-            // Lancer le registre RMI
-            Registry registry = LocateRegistry.createRegistry(1099);
+            java.rmi.registry.LocateRegistry.createRegistry(1099);
 
-            // Enregistrer l'objet distant
+
+            java.rmi.registry.Registry registry = java.rmi.registry.LocateRegistry.getRegistry();
+
             registry.rebind("UserManager", userManager);
 
-            System.out.println("Serveur RMI prêt...");
+            System.out.println("Serveur prêt");
         } catch (Exception e) {
             e.printStackTrace();
         }
